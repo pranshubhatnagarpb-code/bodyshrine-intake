@@ -3,7 +3,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import appCss from "../styles.css?url";
 
-const SITE_URL = "https://[NEW_INTAKE_DOMAIN]";
+const SITE_URL = "https://intake.tbsthane.com";
 const OG_IMAGE_URL = `${SITE_URL}/icon.jpg`;
 
 function NotFoundComponent() {
