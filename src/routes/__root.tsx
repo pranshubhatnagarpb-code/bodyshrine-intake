@@ -4,7 +4,8 @@ import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
 
 const SITE_URL = "https://intake.tbsthane.com";
-const OG_IMAGE_URL = `${SITE_URL}/icon.jpg`;
+// Link preview (WhatsApp etc.): clinic logo labelled "Intake Form".
+const OG_IMAGE_URL = `${SITE_URL}/og-intake-form.jpg`;
 
 function NotFoundComponent() {
   return (
@@ -42,10 +43,12 @@ export const Route = createRootRoute({
       { property: "og:url", content: SITE_URL },
       { property: "og:site_name", content: "The Body Shrine - Meadows" },
       { property: "og:image", content: OG_IMAGE_URL },
-      { property: "og:image:width", content: "200" },
-      { property: "og:image:height", content: "200" },
-      { property: "og:image:alt", content: "The Body Shrine - Meadows - Client Intake Form" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image:secure_url", content: OG_IMAGE_URL },
+      { property: "og:image:type", content: "image/jpeg" },
+      { property: "og:image:width", content: "600" },
+      { property: "og:image:height", content: "600" },
+      { property: "og:image:alt", content: "The Body Shrine logo - Intake Form" },
+      { name: "twitter:card", content: "summary" },
       { name: "twitter:title", content: "The Body Shrine - Meadows - Client Intake Form" },
       { name: "twitter:description", content: "Start your personalised nutrition plan in a few thoughtful steps." },
       { name: "twitter:image", content: OG_IMAGE_URL },
