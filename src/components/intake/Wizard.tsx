@@ -710,12 +710,12 @@ export function IntakeWizard() {
       {/* Top progress strip */}
       <header className="sticky top-0 z-10 border-b bg-card/95 shadow-sm backdrop-blur">
         <div className="mx-auto max-w-2xl px-4 pt-3 pb-3">
-          {/* The Body Shrine - Meadows branding */}
+          {/* The Body Shrine - Thane branding */}
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <img src={clinicLogo} alt="The Body Shrine - Meadows" className="h-8 w-auto object-contain" />
+              <img src={clinicLogo} alt="The Body Shrine - Thane" className="h-8 w-auto object-contain" />
               <div className="leading-none">
-                <p className="text-xs font-semibold text-foreground">The Body Shrine - Meadows</p>
+                <p className="text-xs font-semibold text-foreground">The Body Shrine - Thane</p>
                 <p className="text-[10px] text-muted-foreground">Client Intake Form</p>
               </div>
             </div>

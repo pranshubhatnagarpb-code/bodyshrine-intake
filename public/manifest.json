@@ -1,7 +1,7 @@
 {
-  "name": "The Body Shrine - Meadows - Client Intake Form",
-  "short_name": "The Body Shrine - Meadows",
-  "description": "Personalised nutrition intake by The Body Shrine - Meadows.",
+  "name": "The Body Shrine - Thane - Client Intake Form",
+  "short_name": "The Body Shrine - Thane",
+  "description": "Personalised nutrition intake by The Body Shrine - Thane.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -4,12 +4,12 @@ import { IntakeWizard } from "@/components/intake/Wizard";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "The Body Shrine - Meadows - Client Intake Form" },
+      { title: "The Body Shrine - Thane - Client Intake Form" },
       {
         name: "description",
-        content: "A private intake form to prepare your personalised nutrition consultation with The Body Shrine - Meadows.",
+        content: "A private intake form to prepare your personalised nutrition consultation with The Body Shrine - Thane.",
       },
-      { property: "og:title", content: "The Body Shrine - Meadows - Client Intake Form" },
+      { property: "og:title", content: "The Body Shrine - Thane - Client Intake Form" },
       {
         property: "og:description",
         content: "Start your personalised nutrition plan in a few thoughtful steps.",

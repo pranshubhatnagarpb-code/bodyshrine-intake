@@ -63,7 +63,7 @@
 
 :root {
   --radius: 0.875rem;
-  /* The Body Shrine - Meadows — forest green (#116735) brand palette */
+  /* The Body Shrine - Thane — forest green (#116735) brand palette */
   --background: oklch(0.984 0.006 140);
   --foreground: oklch(0.22 0.020 248);
   --card: oklch(1 0 0);
