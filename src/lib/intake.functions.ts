@@ -54,9 +54,10 @@ async function upsertClient(input: SubmissionInput, submissionId: string): Promi
     gender: isChild ? null : input.branch,
     weight: input.required.body.weightKg,
     height: input.required.body.heightCm,
-    goal: input.required.primaryGoal,
+    // The intake goal has its own column. clients.goal is the program, which
+    // only staff set in PMS.
+    primary_goal: input.required.primaryGoal,
     chief_complaints: input.required.chiefComplaints,
-    updated_at: new Date().toISOString(),
   };
 
   if (normalizedPhone) payload.phone = normalizedPhone;
@@ -71,18 +72,40 @@ async function upsertClient(input: SubmissionInput, submissionId: string): Promi
     payload.family_history = opt.familyHistory;
   }
 
+  // age and bmi are recalculated by a database trigger on clients
+  // (_db/clients-primary-goal-and-derived.sql) whenever DOB / weight / height
+  // are written, so they are not computed here.
+
   if (existingId) {
+    // Existing client: only fill fields that are still empty, so a repeat
+    // submission never overwrites what the clinic has already edited in PMS.
+    const { data: existing, error: readErr } = await supabaseAdmin
+      .from("clients")
+      .select(Object.keys(payload).join(","))
+      .eq("id", existingId)
+      .single();
+    if (readErr || !existing) throw new Error(`Client read failed: ${readErr?.message ?? "not found"}`);
+
+    const isEmpty = (v: unknown) =>
+      v === null || v === undefined || (typeof v === "string" && v.trim() === "") || (Array.isArray(v) && v.length === 0);
+    const fill: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(payload)) {
+      if (!isEmpty(value) && isEmpty((existing as unknown as Record<string, unknown>)[key])) fill[key] = value;
+    }
+    if (Object.keys(fill).length === 0) return existingId;
+
     const { error } = await supabaseAdmin
       .from("clients")
-      .update(payload)
+      .update({ ...fill, updated_at: new Date().toISOString() })
       .eq("id", existingId);
     if (error) throw new Error(`Client update failed: ${error.message}`);
     return existingId;
   }
 
+  const now = new Date().toISOString();
   const { data: created, error } = await supabaseAdmin
     .from("clients")
-    .insert({ ...payload, created_at: new Date().toISOString() })
+    .insert({ ...payload, created_at: now, updated_at: now })
     .select("id")
     .single();
   if (error || !created) throw new Error(`Client insert failed: ${error?.message ?? "unknown"}`);
